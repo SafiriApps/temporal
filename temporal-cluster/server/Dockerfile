@@ -1,7 +1,7 @@
 # Image for temporal-history, temporal-matching and temporal-worker. The frontend uses auto-setup/Dockerfile.
 # It has no `temporal` CLI: run CLI commands from the temporal-frontend shell.
 # Keep the version identical in both files, and change it one minor version at a time (see "Upgrading Temporal" in the README).
-ARG TEMPORAL_VERSION=1.30.9
+ARG TEMPORAL_VERSION=1.31.5
 FROM temporalio/server:${TEMPORAL_VERSION}
 
 COPY temporal-cluster/server/dynamicconfig.yaml /etc/temporal/dynamicconfig.yaml
