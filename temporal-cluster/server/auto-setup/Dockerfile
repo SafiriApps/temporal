@@ -1,7 +1,7 @@
 # Image for temporal-frontend: the server plus the schema tools, so it can migrate the databases before it starts.
 # Temporal stopped publishing temporalio/auto-setup after 1.29; this rebuilds it from the two images that replace it.
 # Keep the version identical to ../Dockerfile, and change it one minor version at a time (see "Upgrading Temporal" in the README).
-ARG TEMPORAL_VERSION=1.31.5
+ARG TEMPORAL_VERSION=1.32.2
 FROM temporalio/admin-tools:${TEMPORAL_VERSION} AS admin-tools
 FROM temporalio/server:${TEMPORAL_VERSION}
 

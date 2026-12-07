@@ -27,3 +27,10 @@ history.defaultworkflowretrypolicy:
 system.enableCrossNamespaceCommands:
 - value: true
   constraints: {}
+# Temporal 1.32 made a stricter visibility query parser the default: it rejects filters that compare a search
+# attribute with a value of another type (CustomKeyword = 123) or a Text attribute with an empty string.
+# Kept on the previous parser so list filters behave as they did before the upgrade. Temporal 1.33 removes
+# the previous parser, so delete this and check your list filters before upgrading to 1.33.
+system.visibilityEnableUnifiedQueryConverter:
+- value: false
+  constraints: {}
