@@ -1,6 +1,7 @@
 #!/bin/bash
 
-set -eux -o pipefail
+# No -x: tracing would print the database and Elasticsearch passwords into the service logs.
+set -eu -o pipefail
 
 # === Auto setup defaults ===
 
