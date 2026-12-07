@@ -1,8 +1,15 @@
-FROM temporalio/server:1.29.7
+# Image for temporal-history, temporal-matching and temporal-worker. The frontend uses auto-setup/Dockerfile.
+# It has no `temporal` CLI: run CLI commands from the temporal-frontend shell.
+# Keep the version identical in both files, and change it one minor version at a time (see "Upgrading Temporal" in the README).
+ARG TEMPORAL_VERSION=1.30.9
+FROM temporalio/server:${TEMPORAL_VERSION}
 
 COPY temporal-cluster/server/dynamicconfig.yaml /etc/temporal/dynamicconfig.yaml
 COPY temporal-cluster/server/dynamicconfig_es.yaml /etc/temporal/dynamicconfig_es.yaml
 COPY temporal-cluster/server/config_template.yaml /etc/temporal/config/config_template.yaml
-COPY temporal-cluster/server/.bashrc /home/temporal/.bashrc
+COPY temporal-cluster/server/start.sh /etc/temporal/start.sh
 
-ENTRYPOINT ["bash", "-c", "PUBLIC_FRONTEND_ADDRESS=$TEMPORAL_FRONTEND_HOST:7233 /etc/temporal/entrypoint.sh"]
+# Without this the server ignores config_template.yaml and uses the template built into its binary.
+ENV TEMPORAL_SERVER_CONFIG_FILE_PATH=/etc/temporal/config/config_template.yaml
+
+ENTRYPOINT ["/bin/sh", "/etc/temporal/start.sh"]

@@ -1,0 +1,2 @@
+# Sourced by interactive shells in the frontend container, so `temporal` commands reach this cluster without --address.
+export TEMPORAL_ADDRESS="${TEMPORAL_FRONTEND_HOST:-$RENDER_SERVICE_NAME}:${FRONTEND_GRPC_PORT:-7233}"

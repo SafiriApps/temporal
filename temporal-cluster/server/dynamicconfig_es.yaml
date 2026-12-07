@@ -22,3 +22,8 @@ history.defaultworkflowretrypolicy:
     MaximumIntervalCoefficient: 100.0
     BackoffCoefficient: 2.0
     MaximumAttempts: 0
+# Temporal 1.30 turned this off by default. Kept on so workflows that start, signal or cancel a workflow in
+# another namespace behave as they did before the upgrade. Safe to delete once nothing relies on that.
+system.enableCrossNamespaceCommands:
+- value: true
+  constraints: {}

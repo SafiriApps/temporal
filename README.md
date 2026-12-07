@@ -22,6 +22,18 @@ One-time setup:
 
 To sign everyone out (for example, after someone leaves), change `OAUTH2_PROXY_COOKIE_SECRET` and redeploy.
 
+# Upgrading Temporal
+
+The server version is set in [server/Dockerfile](temporal-cluster/server/Dockerfile) and [server/auto-setup/Dockerfile](temporal-cluster/server/auto-setup/Dockerfile). Keep the two identical.
+
+Temporal supports upgrading one minor version at a time, each at its latest patch release (for example 1.30.x → 1.31.x → 1.32.x). Don't skip a minor version. For each step:
+
+1. Read the [release notes](https://github.com/temporalio/temporal/releases) for that version and change the version in both Dockerfiles.
+2. Deploy `temporal-frontend` first and wait until it is live. On startup it migrates the PostgreSQL and Elasticsearch schemas, and the other services refuse to start against an older schema.
+3. Deploy `temporal-worker`, `temporal-matching`, then `temporal-history`, waiting for each one to be live before starting the next.
+
+To roll back, redeploy the previous commit, one minor version at a time. The schemas stay at the newer version, which the older server accepts.
+
 # Acknowledgements
 
-[auto-setup-override.sh](temporal-cluster/server/auto-setup/auto-setup-override.sh) is based on Temporal's [auto-setup.sh script](https://github.com/temporalio/docker-builds/blob/main/docker/auto-setup.sh), with some modifications made to better accommodate Render's architecture.
+[auto-setup.sh](temporal-cluster/server/auto-setup/auto-setup.sh) is based on Temporal's [auto-setup.sh script](https://github.com/temporalio/docker-builds/blob/main/docker/auto-setup.sh), with some modifications made to better accommodate Render's architecture.
